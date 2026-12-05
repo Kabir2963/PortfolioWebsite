@@ -13,6 +13,9 @@
 <div class="zoom"><button id="zi" aria-label="Larger thumbnails">+</button><button id="zo" aria-label="Smaller thumbnails">-</button></div>
 
 <script src="config.js"></script>
+<script>
+if(typeof SITE==='undefined'){document.body.insertAdjacentHTML('afterbegin','<div style="padding:40px;font:16px/1.6 sans-serif;color:#fff;background:#7a2d2d;position:relative;z-index:9"><b>config.js was not found.</b><br>Make sure a file named exactly <code>config.js</code> (not "config (1).js") is in the same folder as index.html.</div>')}
+</script>
 <script src="main.js"></script>
 </body>
 </html>
