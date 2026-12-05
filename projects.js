@@ -22,13 +22,15 @@ const youtube=id=>({t:'yt',id});
 const compare=(before,after,labels)=>({t:'compare',a:before,b:after,labels:labels===true?['Before','After']:labels});
 
 /* ---------- Options ----------
-   BEFORE_AFTER controls how compare(...) entries look on the WHOLE site:
-     'slider'  draggable before/after slider          (default)
-     'both'    no slider: the two images shown one under the other
-     'after'   no slider: only the second ("after") image
-   To change just ONE project, add  beforeAfter:'both'  inside that project.
+   SLIDERS_ON        true  = compare(...) entries are draggable before/after sliders
+                     false = no sliders (for every project that doesn't say otherwise)
+   WHEN_SLIDER_OFF   what to show instead of a slider:
+                       'both'  the two images one under the other
+                       'after' only the second ("after") image
+   Each project can override SLIDERS_ON with its own   slider:true   or   slider:false
 ------------------------------------------------------------------------ */
-const BEFORE_AFTER='slider';
+const SLIDERS_ON=true;
+const WHEN_SLIDER_OFF='both';
 
 /* ---------- Your projects ----------
    Fields (only id, title and media are required):
@@ -39,7 +41,7 @@ const BEFORE_AFTER='slider';
      software   list of tags
      stats      any rows you like  'Label':'Value'  (rows with an empty value are hidden)
      accent     optional colour just for this project, e.g. '#ff5a36'
-     beforeAfter  optional 'slider' / 'both' / 'after' for this project only (overrides BEFORE_AFTER)
+     slider     optional true / false: before/after slider on or off for this project only
      media      the images / videos / sliders, shown top to bottom
 ---------------------------------------------------------------------- */
 const PROJECTS=[
@@ -49,23 +51,39 @@ const PROJECTS=[
   title:'Project One',
   // thumb:'images/project-one/thumb.jpg',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
-  software:['Blender','Plasticity','Marmoset Toolbag5','Mol3d','RizomUV'],
+  software:['Blender','ZBrush','Marmoset Toolbag','Unity'],
   stats:{                           // add/remove rows; empty values are hidden
-   'Triangles':'',
-   'Materials':'1',
-   'Texture Size':'2042x2042',
+   'Triangles':'34,500',
+   'Materials':'3',
+   'Texture Size':'4096x4096',
    'Texel Density':'120 ppi',
    'Workflow':'PBR Metal/Gloss',
+   'Target Engine':'Unity',
    'Collaborators':''
   },
+  slider:true,                      // before/after slider for THIS project: true = on, false = off
   // accent:'#ff5a36',              // optional: highlight colour for this project only
-  // beforeAfter:'both',            // optional: 'slider' / 'both' / 'after' for this project only
   media:[                           // replace the ph(...) placeholders with your real files
    compare(ph('#2a2a2a','Before'),ph('#6b4a2b','After'),true),   // before/after slider
    img(ph('#6b4a2b','Render 2')),                                 // e.g. img('images/project-one/render2.jpg')
    // video('videos/turntable.mp4'),
    // youtube('dQw4w9WgXcQ'),
   ]
- }  // <<< END of project. To add another, put a comma after this "}" and paste a copy below
+ },
+
+ { // Example 2: slider turned OFF, own highlight colour, fewer stats
+  id:'project-two',
+  title:'Project Two',
+  desc:'A project with its own highlight colour, a smaller set of stats and no before/after slider.',
+  software:['3ds Max','Substance 3D Painter'],
+  stats:{'Triangles':'12,800','Workflow':'PBR Spec/Gloss'},
+  slider:false,                     // off: the compare(...) below is shown as normal images (see WHEN_SLIDER_OFF)
+  accent:'#ff5a36',                 // this project's own highlight colour
+  media:[
+   compare(ph('#555','Wireframe'),ph('#1d4a4a','Final'),['Wireframe','Final']),
+   img(ph('#1d4a4a','Render 2')),
+   // video('videos/turntable.mp4'),
+  ]
+ }  // <<< END of last project. To add another, put a comma after this "}" and paste a copy below
 
 ];
