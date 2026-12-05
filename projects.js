@@ -65,7 +65,7 @@ const PROJECTS=[
   // accent:'#ff5a36',              // optional: highlight colour for this project only
   media:[                           // replace the ph(...) placeholders with your real files
    compare(ph('#2a2a2a','Before'),ph('#6b4a2b','After'),true),   // before/after slider
-   img(ph('#6b4a2b','Drone_01_Museum_001.png')),                                 // e.g. img('images/project-one/render2.jpg')
+   img(ph('images/project-one/Drone_01_Museum_001.png')),                                 // e.g. img('images/project-one/render2.jpg')
    // video('videos/turntable.mp4'),
    // youtube('dQw4w9WgXcQ'),
   ]
