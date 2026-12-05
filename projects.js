@@ -59,7 +59,7 @@ const PROJECTS=[
    'Texel Density':'',
    'Workflow':'PBR Metal/Roughness',
    'Target Engine':'',
-   'Collaborators':'https://www.artstation.com/javi'
+   'Collaborators':'<a href="https://www.artstation.com/javi" target="_blank" rel="noopener">Javi</a>'
   },
   slider:false,                      // before/after slider for THIS project: true = on, false = off
   // accent:'#ff5a36',              // optional: highlight colour for this project only
