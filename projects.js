@@ -48,18 +48,18 @@ const PROJECTS=[
 
  { // <<< TEMPLATE: copy from this "{" down to the matching "}" to add another project
   id:'project-one',                 // unique; letters/numbers/dashes only
-  title:'Project One',
+  title:'Interceptor Drone',
   // thumb:'images/project-one/thumb.jpg',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
-  software:['Blender','ZBrush','Marmoset Toolbag','Unity'],
+  software:['Plasticity','MoI3d','Blender','RizomUV','Substance Painter','Marmoset Toolbag'],
   stats:{                           // add/remove rows; empty values are hidden
-   'Triangles':'34,500',
-   'Materials':'3',
-   'Texture Size':'4096x4096',
-   'Texel Density':'120 ppi',
-   'Workflow':'PBR Metal/Gloss',
-   'Target Engine':'Unity',
-   'Collaborators':''
+   'Triangles':'',
+   'Materials':'1',
+   'Texture Size':'2042x2042',
+   'Texel Density':'',
+   'Workflow':'PBR Metal/Roughness',
+   'Target Engine':'',
+   'Collaborators':'https://www.artstation.com/javi'
   },
   slider:false,                      // before/after slider for THIS project: true = on, false = off
   // accent:'#ff5a36',              // optional: highlight colour for this project only
