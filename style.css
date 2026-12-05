@@ -45,7 +45,10 @@ body.proj .zoom{display:none}
 .post h1{font:500 26px Poppins;color:var(--ac);margin-bottom:12px}
 .post h2{font:400 21px Poppins;color:#e8e8e8;margin:28px 0 8px;scroll-margin-top:20px}
 .post p{margin-bottom:14px}
-.post img{margin:16px auto;border-radius:6px}
+.post img{margin:16px auto 32px;border-radius:6px}
+.post figure{margin:16px auto 32px;text-align:center}
+.post figure img{margin:0 auto 10px}
+.post figcaption{font-size:14px;color:var(--mu);padding:0 10px}
 /* about */
 .about{max-width:1640px;margin:0 auto;padding:10px 24px 60px}
 .about section{max-width:1620px;margin:0 auto 26px}
