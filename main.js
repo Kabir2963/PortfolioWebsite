@@ -25,9 +25,9 @@ const views={
   <section><h2>Skills</h2><div class="chips">${chips(ABOUT.skills)}</div></section>
   <section><h2 class="c">Productions &amp; Experience</h2>${ABOUT.xp.map(x=>`<div class="xp"><img src="${x.img}" alt=""><div><h3>${x.title}</h3><p>${x.co}</p><p>${x.dates}</p><p>${x.text}</p></div></div>`).join('')}</section></div>`,
  project:id=>{const p=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
-  const m=p.media.map(m=>'<div class="m">'+(m.t==='compare'?`<div class="cmp"><img src="${m.b}" alt=""><img class="top" src="${m.a}" alt=""><div class="bar"></div></div>`:m.t==='video'?`<video src="${m.src}" controls loop></video>`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${m.id}" allowfullscreen></iframe>`:`<img src="${m.src}" alt="">`)+'</div>').join('');
-  const st=Object.entries(p.stats).map(([k,v])=>`<div class="stat"><span>${k}:</span> ${v}</div>`).join('');
-  return `<div class="pv"><div class="viewer">${m}</div><div class="arrows"><button id="up" aria-label="Previous">&#9650;</button><button id="dn" aria-label="Next">&#9660;</button></div><aside class="side">${profile()}<a class="close" href="#/">&larr; Back to portfolio</a><h3>${p.title}</h3><p class="d">${p.desc}</p><h3>Software Used</h3><div class="chips">${chips(p.software)}</div>${st}</aside></div>`}
+  const m=(p.media||[]).map(m=>'<div class="m">'+(m.t==='compare'?`<div class="cmp"><img src="${m.b}" alt=""><img class="top" src="${m.a}" alt=""><div class="bar"></div></div>`:m.t==='video'?`<video src="${m.src}" controls loop></video>`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${m.id}" allowfullscreen></iframe>`:`<img src="${m.src}" alt="">`)+'</div>').join('');
+  const st=Object.entries(p.stats||{}).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>`<div class="stat"><span>${k}:</span> ${v}</div>`).join('');
+  return `<div class="pv"><div class="viewer">${m}</div><div class="arrows"><button id="up" aria-label="Previous">&#9650;</button><button id="dn" aria-label="Next">&#9660;</button></div><aside class="side">${profile()}<a class="close" href="#/">&larr; Back to portfolio</a><h3>${p.title}</h3><p class="d">${p.desc}</p><h3>Software Used</h3><div class="chips">${chips(p.software||[])}</div>${st}</aside></div>`}
 };
 
 function initCmp(el){const top=el.querySelector('.top'),bar=el.querySelector('.bar');

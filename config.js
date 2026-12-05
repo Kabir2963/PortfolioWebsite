@@ -30,13 +30,7 @@ const ME={
   links:[['YT','https://www.youtube.com/@alpinist3899'],['in','https://www.linkedin.com/in/kabir-rao-deb/'],['Art','https://www.artstation.com/kabirraodeb'],['@','mailto:kabirraodeb@gmail.com']]
 };
 
-// Each project: media can be {t:'compare',a:leftImg,b:rightImg} | {t:'img',src} | {t:'video',src} | {t:'yt',id}
-const mk=(id,title,c)=>({id,title,thumb:ph(c,title),
-  desc:'Short description of this project. What it is, what you did, what you enjoyed.',
-  software:['blender','zbrush','marmoset toolbag','unity'],
-  stats:{'Triangles':'34,500','Materials':'3','Texture Size':'4096x4096','Texel Density':'120 ppi','Workflow':'PBR Metal/Gloss','Target Engine':'Unity','Collaborators':''},
-  media:[{t:'compare',a:ph(c,'Final render (left)'),b:ph('#2a2a2a','Wireframe (right)')},{t:'img',src:ph(c,'Render 2')},{t:'img',src:ph(c,'Render 3')}]});
-const PROJECTS=[mk('project-one','Project One','#6b4a2b'),mk('project-two','Project Two','#1d4a4a'),mk('project-three','Project Three','#8a8a8a'),mk('project-four','Project Four','#7a2d2d'),mk('project-five','Project Five','#4a3a2a'),mk('project-six','Project Six','#2f4f6f'),mk('project-seven','Project Seven','#9a7a4a'),mk('project-eight','Project Eight','#444')];
+// Projects live in their own file: projects.js
 
 // Articles: write the body as HTML. Every <h2> automatically becomes a clickable entry in the left-hand contents list.
 const body=n=>Array(n).fill('<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>').join('');
