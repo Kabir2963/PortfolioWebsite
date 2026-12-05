@@ -49,7 +49,7 @@ const PROJECTS=[
  { // <<< TEMPLATE: copy from this "{" down to the matching "}" to add another project
   id:'project-one',                 // unique; letters/numbers/dashes only
   title:'Interceptor Drone',
-  thumb:'mages/project-one/Drone_01_Museum_001.png',   // home-page thumbnail. If left out, the first image below is used
+  thumb:'images/project-one/Drone_01_Museum_001.png',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
   software:['Plasticity','MoI3d','Blender','RizomUV','Substance Painter','Marmoset Toolbag'],
   stats:{                           // add/remove rows; empty values are hidden
