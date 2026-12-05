@@ -8,11 +8,11 @@ const SITE={
   title:'Art of Kabir',      // browser tab title
   thumbSize:260,             // starting size of gallery thumbnails in px (120-520)
   theme:{                    // colours (any CSS colour). These override style.css.
-    accent:'#2bf02b',        // highlight colour: names, active tab, links, dots
+    accent:'#ccf02b',        // highlight colour: names, active tab, links, dots
     background:'#0d0f11',    // page background
     card:'#141516',          // article / about cards
     chip:'#1f2123',          // small tag pills and buttons
-    text:'#df0000',          // main text
+    text:'#dcdcdc',          // main text
     muted:'#8c8c8c',         // secondary text
     line:'#2a2c2e'           // borders and dividers
   }
