@@ -48,7 +48,7 @@ const ARTICLES=[
 ];
 
 const ABOUT={
-  summary:'Write a short summary of your experience, what you specialise in and what you enjoy working on.',
+  summary:'I like to make military stuff XD !!!!',
   recs:[
    {name:'Person One',title:'Their job title',date:'May 21, 2024',img:ph('#555','P1'),text:'A recommendation or testimonial from a colleague or client goes here.'},
    {name:'Person Two',title:'Their job title',date:'Jan 3, 2024',img:ph('#565','P2'),text:'Another recommendation. Add as many as you like, and the dots will follow.'},
