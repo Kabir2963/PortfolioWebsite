@@ -48,8 +48,8 @@ const ABOUT={
    {name:'Person Two',title:'Their job title',date:'Jan 3, 2024',img:ph('#565','P2'),text:'Another recommendation. Add as many as you like, and the dots will follow.'},
    {name:'Person Three',title:'Their job title',date:'Nov 9, 2023',img:ph('#655','P3'),text:'A third recommendation.'}
   ],
-  software:['Blender','3ds Max','Unity','ZBrush','Adobe Photoshop','Substance 3D Painter','Marmoset Toolbag'],
-  skills:['3D Modelling','Sculpting','Texturing','High Poly Modelling','UV-Unwrapping','Retopology','Weapon Modelling','Environment Art'],
+  software:['Plasticity','MoI3d','Blender','RizomUV','Substance 3D Painter','Marmoset Toolbag'],
+  skills:['3D Modelling','Texturing','UV-Unwrapping','Retopology','Weapon Modelling','Hard Surface Art','Gaming XD'],
   xp:[
    {title:'Job Title',co:'Company Name',dates:'2024 - present',img:ph('#3a3a3a','Logo'),text:''},
    {title:'Previous Job Title',co:'Another Company',dates:'2018 - 2024',img:ph('#3a3a45','Logo'),text:''}
