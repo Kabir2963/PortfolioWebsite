@@ -84,6 +84,7 @@ body.proj .zoom{display:none}
 .side .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 .stat{display:flex;gap:6px;font-size:14px;padding:3px 0}
 .stat span{color:var(--mu)}
+.stat a{color:var(--ac);text-decoration:underline}
 .close{display:inline-block;margin:6px 0;font-size:13px;color:var(--mu)}
 .cmp .lbl{position:absolute;top:10px;padding:2px 10px;border-radius:6px;background:#000a;color:#fff;font-size:12px;pointer-events:none}
 .cmp .lbl.l{left:10px}.cmp .lbl.r{right:10px}

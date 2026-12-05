@@ -38,7 +38,7 @@ const views={
  project:id=>{const p=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
   if(!p)return '<p style="padding:40px">No projects yet. Add one in projects.js.</p>';
   const m=mediaOf(p).map(m=>'<div class="m">'+(m.t==='compare'?`<div class="cmp"><img src="${m.b}" alt=""><img class="top" src="${m.a}" alt=""><div class="bar"></div>${m.labels?`<span class="lbl l">${m.labels[0]}</span><span class="lbl r">${m.labels[1]}</span>`:''}</div>`:m.t==='video'?`<video src="${m.src}" controls loop></video>`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${m.id}" allowfullscreen></iframe>`:`<img src="${m.src}" alt="">`)+'</div>').join('');
-  const st=Object.entries(p.stats||{}).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>`<div class="stat"><span>${k}:</span> ${v}</div>`).join('');
+  const st=Object.entries(p.stats||{}).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>`<div class="stat"><span>${k}:</span> ${/^https?:\/\//.test(v)?`<a href="${v}" target="_blank" rel="noopener">${v}</a>`:v}</div>`).join('');
   return `<div class="pv"${p.accent?` style="--ac:${p.accent}"`:''}><div class="viewer">${m}</div><div class="arrows"><button id="up" aria-label="Previous">&#9650;</button><button id="dn" aria-label="Next">&#9660;</button></div><aside class="side">${profile()}<a class="close" href="#/">&larr; Back to portfolio</a><h3>${p.title}</h3>${p.desc?`<p class="d">${p.desc}</p>`:''}${(p.software||[]).length?`<h3>Software Used</h3><div class="chips">${chips(p.software)}</div>`:''}${st}</aside></div>`}
 };
 
