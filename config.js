@@ -27,7 +27,15 @@ const ME={
   role:'Hard Surface Artist @ Student',
   loc:'Mumbai, India',
   avatar:'profile.jpg',
-  links:[['YT','https://www.youtube.com/@alpinist3899'],['in','https://www.linkedin.com/in/kabir-rao-deb/'],['Art','https://www.artstation.com/kabirraodeb'],['@','mailto:kabirraodeb@gmail.com']]
+  // each link: [hover name, web address, icon file]
+  links:[
+    // ['X','https://x.com/yourname','images/icons/x.svg'],
+    ['YouTube','https://www.youtube.com/@alpinist3899','images/icons/youtube.svg'],
+    ['LinkedIn','https://www.linkedin.com/in/kabir-rao-deb/','images/icons/linkedin.svg'],
+    ['ArtStation','https://www.artstation.com/kabirraodeb','images/icons/artstation.svg'],
+    // ['Discord','https://discord.com/users/yourid','images/icons/discord.svg'],
+    ['Email','mailto:kabirraodeb@gmail.com','images/icons/mail.svg']
+  ]
 };
 
 // Projects now live in projects.js (add / remove / customise them there).
@@ -48,8 +56,8 @@ const ABOUT={
    {name:'Person Two',title:'Their job title',date:'Jan 3, 2024',img:ph('#565','P2'),text:'Another recommendation. Add as many as you like, and the dots will follow.'},
    {name:'Person Three',title:'Their job title',date:'Nov 9, 2023',img:ph('#655','P3'),text:'A third recommendation.'}
   ],
-  software:['Plasticity','MoI3d','Blender','RizomUV','Substance 3D Painter','Marmoset Toolbag'],
-  skills:['3D Modelling','Texturing','UV-Unwrapping','Retopology','Weapon Modelling','Hard Surface Art','Gaming XD'],
+  software:['Blender','3ds Max','Unity','ZBrush','Adobe Photoshop','Substance 3D Painter','Marmoset Toolbag'],
+  skills:['3D Modelling','Sculpting','Texturing','High Poly Modelling','UV-Unwrapping','Retopology','Weapon Modelling','Environment Art'],
   xp:[
    {title:'Job Title',co:'Company Name',dates:'2024 - present',img:ph('#3a3a3a','Logo'),text:''},
    {title:'Previous Job Title',co:'Another Company',dates:'2018 - 2024',img:ph('#3a3a45','Logo'),text:''}
