@@ -14,11 +14,13 @@
    compare('images/before.jpg','images/after.jpg')       before/after slider (first image on the left)
    compare(before,after,true)                            ...with "Before" / "After" labels
    compare(wire,final,['Wireframe','Final'])             ...with your own labels
+   text('<h4>Heading</h4><p>Text</p>')                  a text block (put it right after an image)
    Tip: both images in a slider should have the same size.
 ------------------------------------------------------------------------ */
 const img=src=>({t:'img',src});
 const video=src=>({t:'video',src});
 const youtube=id=>({t:'yt',id});
+const text=html=>({t:'text',html});
 const compare=(before,after,labels)=>({t:'compare',a:before,b:after,labels:labels===true?['Before','After']:labels});
 
 /* ---------- Options ----------
