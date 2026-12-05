@@ -14,8 +14,9 @@
 
 <script src="config.js"></script>
 <script src="projects.js"></script>
+<script src="articles.js"></script>
 <script>
-(function(){var miss=typeof SITE==='undefined'?'config.js':typeof PROJECTS==='undefined'?'projects.js':'';
+(function(){var miss=typeof SITE==='undefined'?'config.js':typeof PROJECTS==='undefined'?'projects.js':typeof ARTICLES==='undefined'?'articles.js':'';
 if(miss)document.body.insertAdjacentHTML('afterbegin','<div style="padding:40px;font:16px/1.6 sans-serif;color:#fff;background:#7a2d2d;position:relative;z-index:9"><b>'+miss+' was not found or has an error.</b><br>Make sure a file named exactly <code>'+miss+'</code> (not "'+miss.replace('.js',' (1).js')+'") is in the same folder as index.html, and press F12 to see the error in the Console.</div>')})();
 </script>
 <script src="main.js"></script>

@@ -53,14 +53,7 @@ const ME={
 
 // Projects now live in projects.js (add / remove / customise them there).
 
-// Articles: write the body as HTML. Every <h2> automatically becomes a clickable entry in the left-hand contents list.
-const body=n=>Array(n).fill('<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>').join('');
-const ARTICLES=[
- {id:'first-article',title:'First Article',date:'2025-02-28',tags:['general'],thumb:ph('#335','Article'),
-  html:'<p>Intro paragraph for the article.</p><h2>Colour Picker</h2>'+body(3)+'<img src="'+ph('#6b4a2b','Image')+'" width="480" alt=""><h2>Crop Images</h2>'+body(4)+'<h2>Boards and Groups</h2>'+body(4)+'<h2>Final Thoughts</h2>'+body(3)},
- {id:'second-article',title:'Second Article',date:'2024-03-14',tags:['tools','reference'],thumb:ph('#533','Article'),
-  html:'<p>Intro.</p><h2>Section A</h2>'+body(3)+'<h2>Section B</h2>'+body(3)}
-];
+// Articles now live in articles.js (edit them in admin.html).
 
 const ABOUT={
   summary:'I like to make military stuff XD !!!!',

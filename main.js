@@ -7,7 +7,7 @@ const VARS={accent:'--ac',background:'--bg',card:'--card',chip:'--chip',text:'--
 Object.entries(VARS).forEach(([k,v])=>{if(SITE.theme&&SITE.theme[k])document.documentElement.style.setProperty(v,SITE.theme[k])});
 
 // Sanity-check projects.js (warnings appear in the browser console, F12)
-const VIS=PROJECTS.filter(p=>!p.hidden);
+const VIS=PROJECTS.filter(p=>!p.hidden),AVIS=ARTICLES.filter(a=>!a.hidden);
 const _ids=PROJECTS.map(p=>p.id);
 _ids.forEach((x,i)=>{if(!/^[\w-]+$/.test(x))console.warn('projects.js: id "'+x+'" should only use letters, numbers, - and _');if(_ids.indexOf(x)!==i)console.warn('projects.js: duplicate id "'+x+'"')});
 const sliderOn=p=>typeof p.slider==='boolean'?p.slider:(typeof SLIDERS_ON==='undefined'?true:SLIDERS_ON);
@@ -29,8 +29,8 @@ const mins=h=>Math.max(1,Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).lengt
 
 const views={
  home:()=>`<div class="grid">${VIS.map(p=>`<a class="th" href="#/project/${p.id}"><img src="${thumbOf(p)}" alt="${p.title}"><span>${p.title}</span></a>`).join('')}</div>`,
- articles:()=>`<div class="list">${ARTICLES.map(a=>`<a class="row" href="#/article/${a.id}"><img src="${a.thumb}" alt=""><div><h3>${a.title}</h3><p>${a.html.replace(/<[^>]+>/g,' ').trim().slice(0,150)}...</p><div class="meta">Published: ${a.date} <b>Reading Time: ${mins(a.html)} minutes</b> ${chips(a.tags)}</div></div></a>`).join('')}</div>`,
- article:id=>{const a=ARTICLES.find(x=>x.id===id)||ARTICLES[0];return `<div class="art"><nav class="toc" id="toc"><h4>In this article</h4></nav><article class="post"><a class="back" href="#/articles">Back to Articles</a><h1>${a.title}</h1>${a.html}</article><div></div></div>`},
+ articles:()=>`<div class="list">${AVIS.map(a=>`<a class="row" href="#/article/${a.id}"><img src="${a.thumb}" alt=""><div><h3>${a.title}</h3><p>${a.html.replace(/<[^>]+>/g,' ').trim().slice(0,150)}...</p><div class="meta">Published: ${a.date} <b>Reading Time: ${mins(a.html)} minutes</b> ${chips(a.tags)}</div></div></a>`).join('')}</div>`,
+ article:id=>{const a=AVIS.find(x=>x.id===id)||AVIS[0];return `<div class="art"><nav class="toc" id="toc"><h4>In this article</h4></nav><article class="post"><a class="back" href="#/articles">Back to Articles</a><h1>${a.title}</h1>${a.html}</article><div></div></div>`},
  about:()=>`<div class="about"><section><h2>Summary</h2><p class="sum">${ABOUT.summary}</p></section>
   <section><h2>Recommendations</h2><div class="rec" id="rec"></div><div class="dots" id="dots"></div></section>
   <section><h2>Software Knowledge</h2><div class="chips">${chips(ABOUT.software)}</div></section>
