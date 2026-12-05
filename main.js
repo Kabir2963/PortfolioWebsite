@@ -2,21 +2,22 @@
 
 // Apply settings from config.js
 document.title=SITE.title;
+if(SITE.favicon){let l=document.querySelector('link[rel~=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}l.href=SITE.favicon}
 const VARS={accent:'--ac',background:'--bg',card:'--card',chip:'--chip',text:'--tx',muted:'--mu',line:'--ln'};
 Object.entries(VARS).forEach(([k,v])=>{if(SITE.theme&&SITE.theme[k])document.documentElement.style.setProperty(v,SITE.theme[k])});
 
 // Sanity-check projects.js (warnings appear in the browser console, F12)
 const _ids=PROJECTS.map(p=>p.id);
 _ids.forEach((x,i)=>{if(!/^[\w-]+$/.test(x))console.warn('projects.js: id "'+x+'" should only use letters, numbers, - and _');if(_ids.indexOf(x)!==i)console.warn('projects.js: duplicate id "'+x+'"')});
-const MODES=['slider','both','after'];
-const baMode=p=>p.beforeAfter||(typeof BEFORE_AFTER!=='undefined'?BEFORE_AFTER:'slider');
-PROJECTS.forEach(p=>{if(!MODES.includes(baMode(p)))console.warn('projects.js: beforeAfter/BEFORE_AFTER should be one of '+MODES.join(', ')+' (got "'+baMode(p)+'")')});
+const sliderOn=p=>typeof p.slider==='boolean'?p.slider:(typeof SLIDERS_ON==='undefined'?true:SLIDERS_ON);
+const whenOff=typeof WHEN_SLIDER_OFF==='undefined'?'both':WHEN_SLIDER_OFF;
+if(!['both','after'].includes(whenOff))console.warn('projects.js: WHEN_SLIDER_OFF should be "both" or "after" (got "'+whenOff+'")');
 // media list as it will be shown: compare(...) becomes a slider, two images, or just the "after" image
-const mediaOf=p=>(p.media||[]).flatMap(m=>{if(m.t!=='compare')return[m];const md=baMode(p);return md==='both'?[{t:'img',src:m.a},{t:'img',src:m.b}]:md==='after'?[{t:'img',src:m.b}]:[m]});
+const mediaOf=p=>(p.media||[]).flatMap(m=>{if(m.t!=='compare'||sliderOn(p))return[m];return whenOff==='after'?[{t:'img',src:m.b}]:[{t:'img',src:m.a},{t:'img',src:m.b}]});
 const thumbOf=p=>{if(p.thumb)return p.thumb;const m=mediaOf(p).find(m=>m.t==='img'||m.t==='compare')||{};return m.src||m.a||''};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
-const profile=()=>`<div class="prof"><img class="av" src="${ME.avatar}" alt=""><h1>${ME.name}</h1><p>${ME.role}</p><p>&#10148; ${ME.loc}</p><div class="soc">${ME.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`;
+const profile=()=>`<div class="prof"><img class="av" src="${ME.avatar}" alt=""><h1>${ME.name}</h1><p>${ME.role}</p><p>&#10148; ${ME.loc}</p><div class="soc">${ME.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener"${l[2]?` title="${l[0]}"`:''}>${l[2]?`<img src="${l[2]}" alt="${l[0]}">`:l[0]}</a>`).join('')}</div></div>`;
 $('#hdr').innerHTML=profile()+'<nav class="tabs"><a data-p="" href="#/">Portfolio</a><a data-p="articles" href="#/articles">Articles</a><a data-p="about" href="#/about">About</a></nav>';
 let size=SITE.thumbSize||260;
 const setSize=d=>{size=Math.min(520,Math.max(120,size+d));document.documentElement.style.setProperty('--s',size+'px')};
