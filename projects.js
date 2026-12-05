@@ -21,6 +21,15 @@ const video=src=>({t:'video',src});
 const youtube=id=>({t:'yt',id});
 const compare=(before,after,labels)=>({t:'compare',a:before,b:after,labels:labels===true?['Before','After']:labels});
 
+/* ---------- Options ----------
+   BEFORE_AFTER controls how compare(...) entries look on the WHOLE site:
+     'slider'  draggable before/after slider          (default)
+     'both'    no slider: the two images shown one under the other
+     'after'   no slider: only the second ("after") image
+   To change just ONE project, add  beforeAfter:'both'  inside that project.
+------------------------------------------------------------------------ */
+const BEFORE_AFTER='slider';
+
 /* ---------- Your projects ----------
    Fields (only id, title and media are required):
      id         unique name, letters/numbers/dashes only (used in the web address)
@@ -30,13 +39,14 @@ const compare=(before,after,labels)=>({t:'compare',a:before,b:after,labels:label
      software   list of tags
      stats      any rows you like  'Label':'Value'  (rows with an empty value are hidden)
      accent     optional colour just for this project, e.g. '#ff5a36'
+     beforeAfter  optional 'slider' / 'both' / 'after' for this project only (overrides BEFORE_AFTER)
      media      the images / videos / sliders, shown top to bottom
 ---------------------------------------------------------------------- */
 const PROJECTS=[
 
  { // Full example: slider with labels, extra images, all stats
   id:'project-one',
-  title:'Interceptor Drone',
+  title:'Project One',
   // thumb:'images/project-one/thumb.jpg',
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
   software:['Blender','ZBrush','Marmoset Toolbag','Unity'],
@@ -85,6 +95,7 @@ const PROJECTS=[
   title:'Project Four',
   desc:'Another project. Copy and paste a block to add more.',
   software:['Blender'],
+  // beforeAfter:'both',   // uncomment: this project shows both images instead of a slider
   media:[
    compare(ph('#222','Before'),ph('#7a2d2d','After'),true)
   ]

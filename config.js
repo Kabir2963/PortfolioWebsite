@@ -30,7 +30,7 @@ const ME={
   links:[['YT','https://www.youtube.com/@alpinist3899'],['in','https://www.linkedin.com/in/kabir-rao-deb/'],['Art','https://www.artstation.com/kabirraodeb'],['@','mailto:kabirraodeb@gmail.com']]
 };
 
-// Projects live in their own file: projects.js
+// Projects now live in projects.js (add / remove / customise them there).
 
 // Articles: write the body as HTML. Every <h2> automatically becomes a clickable entry in the left-hand contents list.
 const body=n=>Array(n).fill('<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>').join('');

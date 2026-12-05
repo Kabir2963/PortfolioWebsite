@@ -5,6 +5,16 @@ document.title=SITE.title;
 const VARS={accent:'--ac',background:'--bg',card:'--card',chip:'--chip',text:'--tx',muted:'--mu',line:'--ln'};
 Object.entries(VARS).forEach(([k,v])=>{if(SITE.theme&&SITE.theme[k])document.documentElement.style.setProperty(v,SITE.theme[k])});
 
+// Sanity-check projects.js (warnings appear in the browser console, F12)
+const _ids=PROJECTS.map(p=>p.id);
+_ids.forEach((x,i)=>{if(!/^[\w-]+$/.test(x))console.warn('projects.js: id "'+x+'" should only use letters, numbers, - and _');if(_ids.indexOf(x)!==i)console.warn('projects.js: duplicate id "'+x+'"')});
+const MODES=['slider','both','after'];
+const baMode=p=>p.beforeAfter||(typeof BEFORE_AFTER!=='undefined'?BEFORE_AFTER:'slider');
+PROJECTS.forEach(p=>{if(!MODES.includes(baMode(p)))console.warn('projects.js: beforeAfter/BEFORE_AFTER should be one of '+MODES.join(', ')+' (got "'+baMode(p)+'")')});
+// media list as it will be shown: compare(...) becomes a slider, two images, or just the "after" image
+const mediaOf=p=>(p.media||[]).flatMap(m=>{if(m.t!=='compare')return[m];const md=baMode(p);return md==='both'?[{t:'img',src:m.a},{t:'img',src:m.b}]:md==='after'?[{t:'img',src:m.b}]:[m]});
+const thumbOf=p=>{if(p.thumb)return p.thumb;const m=mediaOf(p).find(m=>m.t==='img'||m.t==='compare')||{};return m.src||m.a||''};
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const profile=()=>`<div class="prof"><img class="av" src="${ME.avatar}" alt=""><h1>${ME.name}</h1><p>${ME.role}</p><p>&#10148; ${ME.loc}</p><div class="soc">${ME.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>`;
 $('#hdr').innerHTML=profile()+'<nav class="tabs"><a data-p="" href="#/">Portfolio</a><a data-p="articles" href="#/articles">Articles</a><a data-p="about" href="#/about">About</a></nav>';
@@ -16,7 +26,7 @@ const chips=a=>a.map(x=>`<span class="chip">${x}</span>`).join('');
 const mins=h=>Math.max(1,Math.round(h.replace(/<[^>]+>/g,' ').split(/\s+/).length/200));
 
 const views={
- home:()=>`<div class="grid">${PROJECTS.map(p=>`<a class="th" href="#/project/${p.id}"><img src="${p.thumb}" alt="${p.title}"><span>${p.title}</span></a>`).join('')}</div>`,
+ home:()=>`<div class="grid">${PROJECTS.map(p=>`<a class="th" href="#/project/${p.id}"><img src="${thumbOf(p)}" alt="${p.title}"><span>${p.title}</span></a>`).join('')}</div>`,
  articles:()=>`<div class="list">${ARTICLES.map(a=>`<a class="row" href="#/article/${a.id}"><img src="${a.thumb}" alt=""><div><h3>${a.title}</h3><p>${a.html.replace(/<[^>]+>/g,' ').trim().slice(0,150)}...</p><div class="meta">Published: ${a.date} <b>Reading Time: ${mins(a.html)} minutes</b> ${chips(a.tags)}</div></div></a>`).join('')}</div>`,
  article:id=>{const a=ARTICLES.find(x=>x.id===id)||ARTICLES[0];return `<div class="art"><nav class="toc" id="toc"><h4>In this article</h4></nav><article class="post"><a class="back" href="#/articles">Back to Articles</a><h1>${a.title}</h1>${a.html}</article><div></div></div>`},
  about:()=>`<div class="about"><section><h2>Summary</h2><p class="sum">${ABOUT.summary}</p></section>
@@ -25,9 +35,10 @@ const views={
   <section><h2>Skills</h2><div class="chips">${chips(ABOUT.skills)}</div></section>
   <section><h2 class="c">Productions &amp; Experience</h2>${ABOUT.xp.map(x=>`<div class="xp"><img src="${x.img}" alt=""><div><h3>${x.title}</h3><p>${x.co}</p><p>${x.dates}</p><p>${x.text}</p></div></div>`).join('')}</section></div>`,
  project:id=>{const p=PROJECTS.find(x=>x.id===id)||PROJECTS[0];
-  const m=(p.media||[]).map(m=>'<div class="m">'+(m.t==='compare'?`<div class="cmp"><img src="${m.b}" alt=""><img class="top" src="${m.a}" alt=""><div class="bar"></div></div>`:m.t==='video'?`<video src="${m.src}" controls loop></video>`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${m.id}" allowfullscreen></iframe>`:`<img src="${m.src}" alt="">`)+'</div>').join('');
+  if(!p)return '<p style="padding:40px">No projects yet. Add one in projects.js.</p>';
+  const m=mediaOf(p).map(m=>'<div class="m">'+(m.t==='compare'?`<div class="cmp"><img src="${m.b}" alt=""><img class="top" src="${m.a}" alt=""><div class="bar"></div>${m.labels?`<span class="lbl l">${m.labels[0]}</span><span class="lbl r">${m.labels[1]}</span>`:''}</div>`:m.t==='video'?`<video src="${m.src}" controls loop></video>`:m.t==='yt'?`<iframe src="https://www.youtube.com/embed/${m.id}" allowfullscreen></iframe>`:`<img src="${m.src}" alt="">`)+'</div>').join('');
   const st=Object.entries(p.stats||{}).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>`<div class="stat"><span>${k}:</span> ${v}</div>`).join('');
-  return `<div class="pv"><div class="viewer">${m}</div><div class="arrows"><button id="up" aria-label="Previous">&#9650;</button><button id="dn" aria-label="Next">&#9660;</button></div><aside class="side">${profile()}<a class="close" href="#/">&larr; Back to portfolio</a><h3>${p.title}</h3><p class="d">${p.desc}</p><h3>Software Used</h3><div class="chips">${chips(p.software||[])}</div>${st}</aside></div>`}
+  return `<div class="pv"${p.accent?` style="--ac:${p.accent}"`:''}><div class="viewer">${m}</div><div class="arrows"><button id="up" aria-label="Previous">&#9650;</button><button id="dn" aria-label="Next">&#9660;</button></div><aside class="side">${profile()}<a class="close" href="#/">&larr; Back to portfolio</a><h3>${p.title}</h3>${p.desc?`<p class="d">${p.desc}</p>`:''}${(p.software||[]).length?`<h3>Software Used</h3><div class="chips">${chips(p.software)}</div>`:''}${st}</aside></div>`}
 };
 
 function initCmp(el){const top=el.querySelector('.top'),bar=el.querySelector('.bar');
@@ -56,7 +67,7 @@ function route(){
  $$('.cmp').forEach(initCmp);
  if(pg==='article')initToc();
  if(pg==='about')initAbout();
- if(pg==='project'){const vw=$('.viewer');$('#up').onclick=()=>vw.scrollBy({top:-vw.clientHeight*.9,behavior:'smooth'});$('#dn').onclick=()=>vw.scrollBy({top:vw.clientHeight*.9,behavior:'smooth'})}
+ if(pg==='project'&&$('.viewer')){const vw=$('.viewer');$('#up').onclick=()=>vw.scrollBy({top:-vw.clientHeight*.9,behavior:'smooth'});$('#dn').onclick=()=>vw.scrollBy({top:vw.clientHeight*.9,behavior:'smooth'})}
 }
 addEventListener('hashchange',route);
 document.onkeydown=e=>{if(e.key==='Escape'&&location.hash.startsWith('#/project'))location.hash='#/'};
