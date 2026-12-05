@@ -87,7 +87,7 @@ body.proj .zoom{display:none}
 .arrows button{pointer-events:auto;width:34px;height:34px;border:0;border-radius:6px;background:#0009;color:#fff;font-size:16px;cursor:pointer}
 .side{padding:12px 24px;overflow:auto;background:var(--bg);border-left:1px solid var(--ln)}
 .side h3{font:400 16px Poppins;color:#fff;margin:18px 0 4px}
-.side .d{color:var(--ac);opacity:.75;font-size:14px;border-bottom:1px solid var(--ln);padding-bottom:16px}
+.side .d{color:var(--mu);font-size:14px;border-bottom:1px solid var(--ln);padding-bottom:16px}
 .side .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 .stat{display:flex;gap:6px;font-size:14px;padding:3px 0}
 .stat span{color:var(--mu)}
