@@ -39,7 +39,7 @@ const WHEN_SLIDER_OFF='both';
      id         unique name, letters/numbers/dashes only (used in the web address)
      title      shown on the thumbnail and project page
      thumb      optional thumbnail image; if left out the first image is used
-     desc       short description
+     desc       description. Use backticks ` ` for several lines: every new line in the text shows as a new line on the site
      software   list of tags
      stats      any rows you like  'Label':'Value'  (rows with an empty value are hidden)
      accent     optional colour just for this project, e.g. '#ff5a36'
@@ -52,7 +52,13 @@ const PROJECTS=[
   id:'project-one',                 // unique; letters/numbers/dashes only
   title:'Interceptor Drone',
   thumb:'images/project-one/Drone_01.png',   // home-page thumbnail. If left out, the first image below is used
-  desc:'Short description of this project. What it is, what you did, what you enjoyed.',
+  desc:`Behold, my first project made using Plasticity!
+-
+The goal here was simple, to get comfortable with the CAD to game ready workflow and end up with something eye candy. I've always been a sucker for military hardware, so an interceptor drone felt like an unique pick due to its shapes. Two things I struggled with the most was understanding the CAD to game ready workflow and texturing. I'm really happy with the outcome.
+-
+I made this during my apprenticeship under Javier, and a big thank you to him for being so patient with me. XD
+-
+Got the Shahed drone model (the small drone at a distance) from @Rudy on Sketchfab`,
   software:['Plasticity','MoI3d','Blender','RizomUV','Substance Painter','Marmoset Toolbag'],
   stats:{                           // add/remove rows; empty values are hidden
    'Triangles':'',
