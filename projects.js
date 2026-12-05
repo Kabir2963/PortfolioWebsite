@@ -61,7 +61,7 @@ const PROJECTS=[
    'Target Engine':'Unity',
    'Collaborators':''
   },
-  slider:true,                      // before/after slider for THIS project: true = on, false = off
+  slider:false,                      // before/after slider for THIS project: true = on, false = off
   // accent:'#ff5a36',              // optional: highlight colour for this project only
   media:[                           // replace the ph(...) placeholders with your real files
    compare(ph('#2a2a2a','Before'),ph('#6b4a2b','After'),true),   // before/after slider
