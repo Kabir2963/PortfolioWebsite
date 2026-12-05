@@ -49,7 +49,7 @@ const PROJECTS=[
  { // <<< TEMPLATE: copy from this "{" down to the matching "}" to add another project
   id:'project-one',                 // unique; letters/numbers/dashes only
   title:'Interceptor Drone',
-  thumb:'images/project-one/Drone_01_Museum_001.png',   // home-page thumbnail. If left out, the first image below is used
+  thumb:'images/project-one/Drone_01.png',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
   software:['Plasticity','MoI3d','Blender','RizomUV','Substance Painter','Marmoset Toolbag'],
   stats:{                           // add/remove rows; empty values are hidden
@@ -64,7 +64,12 @@ const PROJECTS=[
   slider:false,                      // before/after slider for THIS project: true = on, false = off
   // accent:'#ff5a36',              // optional: highlight colour for this project only
   media:[                           // replace the ph(...) placeholders with your real files
-   img('images/project-one/Drone_01_Museum_001.png'),                                 // e.g. img('images/project-one/render2.jpg')
+   img('images/project-one/Drone_01.png'),                               // e.g. img('images/project-one/render2.jpg')
+   img('images/project-one/Drone_02.png'),
+   img('images/project-one/Drone_03.png'),
+   img('images/project-one/Drone_04.png'),
+   img('images/project-one/Drone_05.png'),
+   img('images/project-one/Drone_06.png'),
    // video('videos/turntable.mp4'),
    // youtube('dQw4w9WgXcQ'),
   ]
