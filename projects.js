@@ -69,7 +69,9 @@ const PROJECTS=[
    img('images/project-one/Drone_03.png'),
    img('images/project-one/Drone_04.png'),
    img('images/project-one/Drone_05.png'),
+   text('<h4>Breakdown</h4>'),
    img('images/project-one/Drone_06.png'),
+   text('<h4>References</h4>'),
    // video('videos/turntable.mp4'),
    // youtube('dQw4w9WgXcQ'),
   ]
