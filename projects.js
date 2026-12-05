@@ -44,13 +44,13 @@ const BEFORE_AFTER='slider';
 ---------------------------------------------------------------------- */
 const PROJECTS=[
 
- { // Full example: slider with labels, extra images, all stats
-  id:'project-one',
+ { // <<< TEMPLATE: copy from this "{" down to the matching "}" to add another project
+  id:'project-one',                 // unique; letters/numbers/dashes only
   title:'Project One',
-  // thumb:'images/project-one/thumb.jpg',
+  // thumb:'images/project-one/thumb.jpg',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
   software:['Blender','ZBrush','Marmoset Toolbag','Unity'],
-  stats:{
+  stats:{                           // add/remove rows; empty values are hidden
    'Triangles':'34,500',
    'Materials':'3',
    'Texture Size':'4096x4096',
@@ -59,46 +59,14 @@ const PROJECTS=[
    'Target Engine':'Unity',
    'Collaborators':''
   },
-  media:[
-   compare(ph('#2a2a2a','Before'),ph('#6b4a2b','After'),true),
-   img(ph('#6b4a2b','Render 2')),
-   img(ph('#6b4a2b','Render 3'))
-  ]
- },
-
- { // Custom accent colour, fewer stats, own slider labels (uncomment video lines to try them)
-  id:'project-two',
-  title:'Project Two',
-  accent:'#ff5a36',
-  desc:'A project with its own highlight colour and a smaller set of stats.',
-  software:['3ds Max','Substance 3D Painter'],
-  stats:{'Triangles':'12,800','Workflow':'PBR Spec/Gloss'},
-  media:[
-   compare(ph('#555','Wireframe'),ph('#1d4a4a','Final'),['Wireframe','Final']),
-   img(ph('#1d4a4a','Render 2')),
+  // accent:'#ff5a36',              // optional: highlight colour for this project only
+  // beforeAfter:'both',            // optional: 'slider' / 'both' / 'after' for this project only
+  media:[                           // replace the ph(...) placeholders with your real files
+   compare(ph('#2a2a2a','Before'),ph('#6b4a2b','After'),true),   // before/after slider
+   img(ph('#6b4a2b','Render 2')),                                 // e.g. img('images/project-one/render2.jpg')
    // video('videos/turntable.mp4'),
    // youtube('dQw4w9WgXcQ'),
   ]
- },
-
- { // Minimal example: just id, title and media
-  id:'project-three',
-  title:'Project Three',
-  media:[
-   img(ph('#8a8a8a','Render 1')),
-   img(ph('#8a8a8a','Render 2'))
-  ]
- },
-
- {
-  id:'project-four',
-  title:'Project Four',
-  desc:'Another project. Copy and paste a block to add more.',
-  software:['Blender'],
-  // beforeAfter:'both',   // uncomment: this project shows both images instead of a slider
-  media:[
-   compare(ph('#222','Before'),ph('#7a2d2d','After'),true)
-  ]
- }
+ }  // <<< END of project. To add another, put a comma after this "}" and paste a copy below
 
 ];
