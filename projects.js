@@ -49,14 +49,13 @@ const PROJECTS=[
   title:'Project One',
   // thumb:'images/project-one/thumb.jpg',   // home-page thumbnail. If left out, the first image below is used
   desc:'Short description of this project. What it is, what you did, what you enjoyed.',
-  software:['Blender','ZBrush','Marmoset Toolbag','Unity'],
+  software:['Blender','Plasticity','Marmoset Toolbag5','Mol3d','RizomUV'],
   stats:{                           // add/remove rows; empty values are hidden
-   'Triangles':'34,500',
-   'Materials':'3',
-   'Texture Size':'4096x4096',
+   'Triangles':'',
+   'Materials':'1',
+   'Texture Size':'2042x2042',
    'Texel Density':'120 ppi',
    'Workflow':'PBR Metal/Gloss',
-   'Target Engine':'Unity',
    'Collaborators':''
   },
   // accent:'#ff5a36',              // optional: highlight colour for this project only
