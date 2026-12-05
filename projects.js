@@ -22,7 +22,7 @@ The goal here was simple, to get comfortable with the CAD to game ready workflow
 I made this during my apprenticeship under Javier, and a big thank you to him for being so patient with me. XD
 -
 Got the Shahed drone model (the small drone at a distance) from @Rudy on Sketchfab`,
-  software:["Plasticity","MoI3d","Blender","RizomUV","Substance Painter","Marmoset Toolbag","HIIII"],
+  software:["Plasticity","MoI3d","Blender","RizomUV","Substance Painter","Marmoset Toolbag"],
   stats:{
    "Triangles":"",
    "Materials":"1",
@@ -56,6 +56,7 @@ Got the Shahed drone model (the small drone at a distance) from @Rudy on Sketchf
   },
   slider:false,
   accent:"#ff5a36",
+  hidden:true,
   media:[
    compare("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23555%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EWireframe%3C%2Ftext%3E%3C%2Fsvg%3E","data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%231d4a4a%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EFinal%3C%2Ftext%3E%3C%2Fsvg%3E",["Wireframe","Final"]),
    img("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%231d4a4a%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3ERender%202%3C%2Ftext%3E%3C%2Fsvg%3E"),
