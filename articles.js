@@ -3,14 +3,30 @@ const ARTICLES=[
 
  {
   id:"first-article",
-  title:"Coming Soom",
+  title:"First Article",
   date:"2025-02-28",
   tags:["general"],
   thumb:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23335%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EArticle%3C%2Ftext%3E%3C%2Fsvg%3E",
   html:`<p>Intro paragraph for the article.</p>
 <h2>Colour Picker</h2>
 <p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
-<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%236b4a2b%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EImage%3C%2Ftext%3E%3C%2Fsvg%3E" width="480" alt="">`
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%236b4a2b%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EImage%3C%2Ftext%3E%3C%2Fsvg%3E" width="480" alt="">
+<h2>Crop Images</h2>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<h2>Boards and Groups</h2>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<h2>Final Thoughts</h2>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>
+<p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>`
  },
 
  {
@@ -19,7 +35,6 @@ const ARTICLES=[
   date:"2024-03-14",
   tags:["tools","reference"],
   thumb:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Crect%20width%3D%22900%22%20height%3D%22900%22%20fill%3D%22%23533%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22460%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-size%3D%2244%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3EArticle%3C%2Ftext%3E%3C%2Fsvg%3E",
-  hidden:true,
   html:`<p>Intro.</p>
 <h2>Section A</h2>
 <p>Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text. Replace this with your own text.</p>

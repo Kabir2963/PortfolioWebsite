@@ -54,7 +54,7 @@ function initToc(){const toc=$('#toc'),hs=$$('.post h2');
  window.onscroll=spy;spy()}
 
 let timer;
-function initAbout(){let i=0;const show=n=>{i=n;const r=ABOUT.recs[i];$('#rec').innerHTML=`<div class="who"><img src="${r.img}" alt=""><div><h3>${r.name}</h3><p>${r.title}</p><small>${r.date}</small></div></div><q>${r.text}</q>`;$('#dots').innerHTML=ABOUT.recs.map((_,k)=>`<i class="${k===i?'on':''}" data-k="${k}"></i>`).join('');$$('#dots i').forEach(d=>d.onclick=()=>{show(+d.dataset.k)})};
+function initAbout(){if(!ABOUT.recs.length){$('#rec').parentElement.style.display='none';return}let i=0;const show=n=>{i=n;const r=ABOUT.recs[i];$('#rec').innerHTML=`<div class="who"><img src="${r.img}" alt=""><div><h3>${r.name}</h3><p>${r.title}</p><small>${r.date}</small></div></div><q>${r.text}</q>`;$('#dots').innerHTML=ABOUT.recs.map((_,k)=>`<i class="${k===i?'on':''}" data-k="${k}"></i>`).join('');$$('#dots i').forEach(d=>d.onclick=()=>{show(+d.dataset.k)})};
  show(0);timer=setInterval(()=>{if($('#rec'))show((i+1)%ABOUT.recs.length)},7000)}
 
 function route(){
